@@ -1,0 +1,81 @@
+Act as an expert C++ and Python programmer.
+
+Generate complete, correct, generalized, executable programs in **both C++17 and Python 3** for all five graph questions listed below.
+
+## General Instructions (Strictly Follow)
+
+1. Provide **only code**. No explanations, theory, pseudocode, dry runs, sample inputs/outputs, complexity analysis, or viva questions.
+2. For every question, provide two separate complete programs: one in C++17 and one in Python 3.
+3. Do not provide code snippets or incomplete functions. Every program must be standalone and executable.
+4. Take all required inputs from the user at runtime using standard input. Never hard-code vertices, edges, weights, source vertices, or graph data.
+5. Use simple, beginner-friendly logic that is easy to remember and implement in practical examinations.
+6. Include minimal, useful comments in the code.
+7. Use standard C++17 syntax. Avoid non-standard features such as variable-length arrays.
+8. Ensure Python 3 compatibility.
+9. Handle valid general test cases and important edge cases.
+10. Ensure both language implementations perform the same operations and produce equivalent results.
+11. Use 0-based vertex numbering (0 to V-1).
+12. Verify the code logic and ensure there are no compilation errors, syntax errors, or missing imports/headers.
+13. Do not omit any question or either language implementation.
+14. Clearly label each code block with the question number and programming language.
+
+## Questions
+
+**Q1. BFS and DFS**
+- Undirected graph using adjacency list.
+- BFS using queue.
+- Recursive DFS.
+- Iterative DFS using stack.
+- User-provided number of vertices, edges, and starting vertex.
+- Print traversal orders.
+
+**Q2. Graph Representation**
+- Undirected, unweighted graph.
+- Implement both adjacency matrix and adjacency list.
+- Menu-driven operations: insert edge, delete edge, search edge, display matrix, display list.
+- Keep both representations synchronized.
+- Take all graph data and operations as user input.
+
+**Q3. Prim's and Kruskal's MST**
+- Undirected, weighted graph.
+- Prim's algorithm using adjacency list and min-priority queue.
+- Kruskal's algorithm using sorting and Disjoint Set Union (DSU).
+- Print selected MST edges and total weight.
+- Detect disconnected graphs.
+
+**Q4. Dijkstra's Algorithm**
+- Undirected, weighted graph.
+- Use adjacency list and min-priority queue.
+- Take source vertex as input.
+- Print shortest distances and reconstruct shortest paths using parent arrays.
+- Handle unreachable vertices.
+- Use `long long` for C++ distances.
+- Assume non-negative edge weights.
+
+**Q5. Floyd-Warshall Algorithm**
+- All-pairs shortest paths using a weighted adjacency matrix.
+- Take the matrix as input.
+- Use a clear infinity/no-edge representation.
+- Initialize diagonal entries to zero.
+- Print the final shortest-distance matrix.
+- Detect negative-weight cycles.
+- Prevent overflow when handling infinity.
+
+## Output Format
+
+For each question, use exactly this format:
+
+### Q1 – BFS and DFS
+**C++17**
+```cpp
+// Complete code
+```
+
+**Python 3**
+```python
+# Complete code
+```
+
+Repeat the same format for Q2, Q3, Q4, and Q5.
+
+**IMPORTANT: Your entire response must contain only the ten complete code blocks (five C++ programs and five Python programs), with their question/language labels. Do not include any explanations or additional text.**

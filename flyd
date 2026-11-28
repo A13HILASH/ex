@@ -1,0 +1,168 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+void FloydWarshall(int V, vector<vector<long long>>& dist) {
+
+    // Consider every vertex as an intermediate vertex
+    for (int k = 0; k < V; k++) {
+
+        for (int i = 0; i < V; i++) {
+
+            for (int j = 0; j < V; j++) {
+
+                // Check if both paths exist
+                if (dist[i][k] != LLONG_MAX &&
+                    dist[k][j] != LLONG_MAX) {
+
+                    long long newDist = dist[i][k] + dist[k][j];
+
+                    // Relaxation
+                    if (newDist < dist[i][j]) {
+                        dist[i][j] = newDist;
+                    }
+                }
+            }
+        }
+    }
+
+    // Check for negative weight cycle
+    for (int i = 0; i < V; i++) {
+        if (dist[i][i] < 0) {
+            cout << "\nNegative weight cycle detected!\n";
+            return;
+        }
+    }
+
+    // Display shortest distance matrix
+    cout << "\nAll-Pairs Shortest Distance Matrix:\n";
+
+    for (int i = 0; i < V; i++) {
+
+        for (int j = 0; j < V; j++) {
+
+            if (dist[i][j] == LLONG_MAX)
+                cout << "INF ";
+            else
+                cout << dist[i][j] << " ";
+        }
+
+        cout << endl;
+    }
+}
+
+int main() {
+
+    int V;
+
+    cout << "Enter number of vertices: ";
+    cin >> V;
+
+    if (V <= 0) {
+        cout << "Invalid number of vertices!\n";
+        return 0;
+    }
+
+    const long long INF = LLONG_MAX;
+
+    vector<vector<long long>> dist(
+        V, vector<long long>(V)
+    );
+
+    cout << "Enter adjacency matrix (use -1 for no edge):\n";
+
+    for (int i = 0; i < V; i++) {
+
+        for (int j = 0; j < V; j++) {
+
+            long long w;
+            cin >> w;
+
+            if (i == j)
+                dist[i][j] = 0;
+            else if (w == -1)
+                dist[i][j] = INF;
+            else
+                dist[i][j] = w;
+        }
+    }
+
+    FloydWarshall(V, dist);
+
+    return 0;
+}
+
+
+
+
+def FloydWarshall(V, dist):
+
+    # Consider every vertex as an intermediate vertex
+    for k in range(V):
+
+        for i in range(V):
+
+            for j in range(V):
+
+                # Check if both paths exist
+                if dist[i][k] != float('inf') and dist[k][j] != float('inf'):
+
+                    newDist = dist[i][k] + dist[k][j]
+
+                    # Relaxation
+                    if newDist < dist[i][j]:
+                        dist[i][j] = newDist
+
+    # Check for negative weight cycle
+    for i in range(V):
+        if dist[i][i] < 0:
+            print("\nNegative weight cycle detected!")
+            return
+
+    # Display shortest distance matrix
+    print("\nAll-Pairs Shortest Distance Matrix:")
+
+    for i in range(V):
+
+        for j in range(V):
+
+            if dist[i][j] == float('inf'):
+                print("INF", end=" ")
+            else:
+                print(dist[i][j], end=" ")
+
+        print()
+
+
+# Main Program
+V = int(input("Enter number of vertices: "))
+
+if V <= 0:
+    print("Invalid number of vertices!")
+
+else:
+    dist = []
+
+    print("Enter adjacency matrix (use -1 for no edge):")
+
+    for i in range(V):
+
+        row = list(map(int, input().split()))
+
+        if len(row) != V:
+            print("Invalid matrix!")
+            break
+
+        for j in range(V):
+
+            if i == j:
+                row[j] = 0
+            elif row[j] == -1:
+                row[j] = float('inf')
+
+        dist.append(row)
+
+    else:
+        FloydWarshall(V, dist)
+
+

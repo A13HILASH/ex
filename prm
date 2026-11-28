@@ -1,0 +1,92 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+void Prim(int V, vector<vector<pair<int,int>>>& adj) {
+    vector<bool> visited(V, false);
+
+    // {weight, node, parent}
+    priority_queue<
+        tuple<int,int,int>,
+        vector<tuple<int,int,int>>,
+        greater<tuple<int,int,int>>
+    > pq;
+
+    pq.push({0, 0, -1});
+
+    int totalWeight = 0;
+    int count = 0;
+
+    cout << "\nPrim's MST:\n";
+
+    while (!pq.empty()) {
+        auto [weight, node, parent] = pq.top();
+        pq.pop();
+
+        if (visited[node])
+            continue;
+
+        visited[node] = true;
+        count++;
+
+        if (parent != -1) {
+            cout << parent << " - " << node
+                 << " : " << weight << endl;
+
+            totalWeight += weight;
+        }
+
+        // Add all unvisited neighbors
+        for (auto [neighbor, wt] : adj[node]) {
+            if (!visited[neighbor]) {
+                pq.push({wt, neighbor, node});
+            }
+        }
+    }
+
+    if (count != V) {
+        cout << "MST does not exist. Graph is disconnected.\n";
+    }
+    else {
+        cout << "Total MST Weight: " << totalWeight << endl;
+    }
+}
+
+
+
+import heapq
+
+def Prim(V, adj):
+    visited = [False] * V
+
+    # (weight, node, parent)
+    pq = [(0, 0, -1)]
+
+    totalWeight = 0
+    count = 0
+
+    print("\nPrim's MST:")
+
+    while pq:
+        weight, node, parent = heapq.heappop(pq)
+
+        if visited[node]:
+            continue
+
+        visited[node] = True
+        count += 1
+
+        if parent != -1:
+            print(parent, "-", node, ":", weight)
+            totalWeight += weight
+
+        # Add unvisited neighbors
+        for neighbor, wt in adj[node]:
+            if not visited[neighbor]:
+                heapq.heappush(pq, (wt, neighbor, node))
+
+    if count != V:
+        print("MST does not exist. Graph is disconnected.")
+    else:
+        print("Total MST Weight:", totalWeight)
+

@@ -1,0 +1,150 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge {
+    int u, v, weight;
+};
+
+// Disjoint Set Union
+class DSU {
+    vector<int> parent, size;
+
+public:
+    DSU(int V) {
+        parent.resize(V);
+        size.resize(V, 1);
+
+        for (int i = 0; i < V; i++) {
+            parent[i] = i;
+        }
+    }
+
+    // Find representative with path compression
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]);
+
+        return parent[x];
+    }
+
+    // Merge two sets using union by size
+    bool unite(int u, int v) {
+        u = find(u);
+        v = find(v);
+
+        if (u == v)
+            return false;
+
+        if (size[u] < size[v])
+            swap(u, v);
+
+        parent[v] = u;
+        size[u] += size[v];
+
+        return true;
+    }
+};
+
+void Kruskal(int V, vector<Edge>& edges) {
+
+    // Sort edges by increasing weight
+    sort(edges.begin(), edges.end(),
+         [](Edge a, Edge b) {
+             return a.weight < b.weight;
+         });
+
+    DSU dsu(V);
+
+    int totalWeight = 0;
+    int count = 0;
+
+    cout << "\nKruskal's MST:\n";
+
+    for (auto e : edges) {
+
+        // Include edge only if it doesn't form a cycle
+        if (dsu.unite(e.u, e.v)) {
+
+            cout << e.u << " - " << e.v
+                 << " : " << e.weight << endl;
+
+            totalWeight += e.weight;
+            count++;
+
+            if (count == V - 1)
+                break;
+        }
+    }
+
+    if (count != V - 1) {
+        cout << "MST does not exist. Graph is disconnected.\n";
+    }
+    else {
+        cout << "Total MST Weight: " << totalWeight << endl;
+    }
+}
+
+
+
+
+class DSU:
+
+    def __init__(self, V):
+        self.parent = list(range(V))
+        self.size = [1] * V
+
+    # Find representative with path compression
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+
+        return self.parent[x]
+
+    # Merge two sets using union by size
+    def unite(self, u, v):
+        u = self.find(u)
+        v = self.find(v)
+
+        if u == v:
+            return False
+
+        if self.size[u] < self.size[v]:
+            u, v = v, u
+
+        self.parent[v] = u
+        self.size[u] += self.size[v]
+
+        return True
+
+
+def Kruskal(V, edges):
+
+    # Sort edges by increasing weight
+    edges.sort(key=lambda edge: edge[2])
+
+    dsu = DSU(V)
+
+    totalWeight = 0
+    count = 0
+
+    print("\nKruskal's MST:")
+
+    for u, v, weight in edges:
+
+        # Include edge if it doesn't form a cycle
+        if dsu.unite(u, v):
+
+            print(u, "-", v, ":", weight)
+
+            totalWeight += weight
+            count += 1
+
+            if count == V - 1:
+                break
+
+    if count != V - 1:
+        print("MST does not exist. Graph is disconnected.")
+    else:
+        print("Total MST Weight:", totalWeight)
+

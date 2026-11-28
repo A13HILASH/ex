@@ -1,0 +1,233 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+void Dijkstra(int V, vector<vector<pair<int,int>>>& adj, int source) {
+
+    const long long INF = LLONG_MAX;
+
+    vector<long long> dist(V, INF);
+    vector<int> parent(V, -1);
+
+    // Min Priority Queue: {distance, node}
+    priority_queue<
+        pair<long long,int>,
+        vector<pair<long long,int>>,
+        greater<pair<long long,int>>
+    > pq;
+
+    dist[source] = 0;
+    pq.push({0, source});
+
+    // Dijkstra's Algorithm
+    while (!pq.empty()) {
+
+        auto [d, u] = pq.top();
+        pq.pop();
+
+        // Skip outdated entries
+        if (d != dist[u])
+            continue;
+
+        // Visit all neighbors
+        for (auto [v, weight] : adj[u]) {
+
+            long long newDist = dist[u] + weight;
+
+            // Relaxation
+            if (newDist < dist[v]) {
+
+                dist[v] = newDist;
+                parent[v] = u;
+
+                pq.push({dist[v], v});
+            }
+        }
+    }
+
+    // Display shortest distances and paths
+    cout << "\nShortest Paths from Source " << source << ":\n";
+
+    for (int i = 0; i < V; i++) {
+
+        cout << "Vertex " << i << " : ";
+
+        if (dist[i] == INF) {
+            cout << "Unreachable\n";
+            continue;
+        }
+
+        cout << "Distance = " << dist[i];
+        cout << ", Path = ";
+
+        // Reconstruct path using parent array
+        vector<int> path;
+
+        int current = i;
+
+        while (current != -1) {
+            path.push_back(current);
+            current = parent[current];
+        }
+
+        reverse(path.begin(), path.end());
+
+        for (int j = 0; j < path.size(); j++) {
+            cout << path[j];
+
+            if (j != path.size() - 1)
+                cout << " -> ";
+        }
+
+        cout << endl;
+    }
+}
+
+int main() {
+
+    int V, E;
+
+    cout << "Enter number of vertices and edges: ";
+    cin >> V >> E;
+
+    if (V <= 0 || E < 0) {
+        cout << "Invalid graph input!\n";
+        return 0;
+    }
+
+    vector<vector<pair<int,int>>> adj(V);
+
+    cout << "Enter edges (u v weight):\n";
+
+    for (int i = 0; i < E; i++) {
+
+        int u, v, w;
+        cin >> u >> v >> w;
+
+        if (u < 0 || v < 0 || u >= V || v >= V || w < 0) {
+            cout << "Invalid edge or negative weight!\n";
+            return 0;
+        }
+
+        // Undirected graph
+        adj[u].push_back({v, w});
+        adj[v].push_back({u, w});
+    }
+
+    int source;
+
+    cout << "Enter source vertex: ";
+    cin >> source;
+
+    if (source < 0 || source >= V) {
+        cout << "Invalid source vertex!\n";
+        return 0;
+    }
+
+    Dijkstra(V, adj, source);
+
+    return 0;
+}
+
+
+
+
+
+import heapq
+
+def Dijkstra(V, adj, source):
+
+    INF = float('inf')
+
+    dist = [INF] * V
+    parent = [-1] * V
+
+    # Min Heap: (distance, node)
+    pq = []
+
+    dist[source] = 0
+    heapq.heappush(pq, (0, source))
+
+    # Dijkstra's Algorithm
+    while pq:
+
+        d, u = heapq.heappop(pq)
+
+        # Skip outdated entries
+        if d != dist[u]:
+            continue
+
+        # Visit all neighbors
+        for v, weight in adj[u]:
+
+            newDist = dist[u] + weight
+
+            # Relaxation
+            if newDist < dist[v]:
+
+                dist[v] = newDist
+                parent[v] = u
+
+                heapq.heappush(pq, (dist[v], v))
+
+    # Display shortest distances and paths
+    print("\nShortest Paths from Source", source, ":")
+
+    for i in range(V):
+
+        print("Vertex", i, ":", end=" ")
+
+        if dist[i] == INF:
+            print("Unreachable")
+            continue
+
+        print("Distance =", dist[i], end=", ")
+        print("Path =", end=" ")
+
+        # Reconstruct path
+        path = []
+        current = i
+
+        while current != -1:
+            path.append(current)
+            current = parent[current]
+
+        path.reverse()
+
+        print(" -> ".join(map(str, path)))
+
+
+# Main Program
+V, E = map(int, input("Enter vertices and edges: ").split())
+
+if V <= 0 or E < 0:
+    print("Invalid graph input!")
+
+else:
+    adj = [[] for _ in range(V)]
+    valid = True
+
+    print("Enter edges (u v weight):")
+
+    for _ in range(E):
+
+        u, v, w = map(int, input().split())
+
+        if u < 0 or v < 0 or u >= V or v >= V or w < 0:
+            print("Invalid edge or negative weight!")
+            valid = False
+            break
+
+        # Undirected graph
+        adj[u].append((v, w))
+        adj[v].append((u, w))
+
+    if valid:
+
+        source = int(input("Enter source vertex: "))
+
+        if source < 0 or source >= V:
+            print("Invalid source vertex!")
+        else:
+            Dijkstra(V, adj, source)
+
