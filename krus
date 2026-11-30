@@ -148,3 +148,14 @@ def Kruskal(V, edges):
     else:
         print("Total MST Weight:", totalWeight)
 
+if __name__ == "__main__":
+    V, E = map(int, input("Enter number of vertices and edges (V E): ").split())
+    edges = []
+
+    print("Enter each edge as: u v weight")
+    for _ in range(E):
+        u, v, w = map(int, input().split())
+        edges.append([u, v, w])
+
+    Kruskal(V, edges)
+
